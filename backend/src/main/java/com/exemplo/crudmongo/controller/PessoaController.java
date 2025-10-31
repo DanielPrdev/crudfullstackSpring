@@ -65,4 +65,24 @@ public class PessoaController {
     public void excluir(@PathVariable Long id) {
         service.excluir(id);
     }
+
+/**
+ * Consulta pessoas pelo nome.
+ * Exemplo: GET /pessoas/nome/joao
+ */
+@GetMapping("/nome/{nome}")
+public List<Pessoa> buscarPorNome(@PathVariable String nome) {
+    return service.buscarPorNome(nome);
+}
+
+/**
+ * Consulta pessoas pela idade.
+ * Exemplo: GET /pessoas/idade/30
+ */
+@GetMapping("/idade/{idade}")
+public List<Pessoa> buscarPorIdade(@PathVariable Integer idade) {
+    return service.buscarPorIdade(idade);
+}
+
+
 }

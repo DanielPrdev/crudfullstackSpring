@@ -62,4 +62,24 @@ public class PessoaService {
     public void excluir(Long id) {
         repository.deleteById(id);
     }
+
+    /**
+     * Busca pessoas pelo nome (ignorando maiúsculas/minúsculas).
+     * @param nome Nome a ser pesquisado
+     * @return Lista de pessoas com o nome informado
+     */
+    public List<Pessoa> buscarPorNome(String nome) {
+        return repository.findByNomeContainingIgnoreCase(nome);
+    }
+
+    /**
+     * Busca pessoas pela idade.
+     * @param idade Idade a ser pesquisada
+     * @return Lista de pessoas com a idade informada
+     */
+    public List<Pessoa> buscarPorIdade(Integer idade) {
+        return repository.findByIdade(idade);
+    }
+
+
 }
